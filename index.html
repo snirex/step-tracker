@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>צעדים — PWA מחוון</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+<body dir="rtl" class="light">
+
+  <div id="app">
+    <header class="topbar">
+      <h1>מחשב צעדים — PWA</h1>
+      <div class="controls">
+        <button id="darkToggle" class="btn small">החלף מצב</button>
+        <button id="exportCSV" class="btn small">ייצא CSV</button>
+        <button id="resetBtn" class="btn small danger">איפוס</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card stats">
+        <div class="big-number">
+          <div>צעדים היום</div>
+          <div id="todaySteps" class="steps">0</div>
+        </div>
+        <div class="mini">
+          <div>מטרה יומית</div>
+          <div>
+            <input id="goalInput" type="number" min="100" value="5000" /> צעדים
+            <button id="setGoal" class="btn tiny">שמור</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card graph">
+        <canvas id="dayGraph" width="600" height="200"></canvas>
+        <div class="graph-legend">גרף יומי — צעדים לפי שעה</div>
+      </section>
+
+      <section class="card actions">
+        <button id="startBtn" class="btn main">התחל למדוד</button>
+        <button id="stopBtn" class="btn" disabled>עצור מדידה</button>
+        <button id="addManual" class="btn">הוסף מדידה ידנית</button>
+        <input id="manualAmount" type="number" min="1" value="100" class="manual-input" />
+      </section>
+
+      <section class="card gamify">
+        <h3>תמריצים / הישגים</h3>
+        <div id="badges" class="badges">
+          <!-- badges inserted here -->
+        </div>
+      </section>
+
+      <section class="card history">
+        <h3>רישום מדידות</h3>
+        <table id="historyTable">
+          <thead>
+            <tr><th>תאריך ושעה</th><th>צעד שנוסף</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <small>גירסה PWA — מבוסס חיישן/DeviceMotion · שמירה ב־IndexedDB · אין ספירה ברקע</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>
